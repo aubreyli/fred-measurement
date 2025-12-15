@@ -1,0 +1,28 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 16/16   #P:144
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+             alt-6903    [001] d....   950.061410: fred_entry_from_user: ALC: before entry type: 7, syscall num: 95, tsc: 2086704717478
+             alt-6903    [001] .....   950.061414: __x64_sys_umask: ALC before umask, 2086704731814
+             alt-6903    [001] .....   950.061415: __x64_sys_umask: ALC  after umask, 2086704734906
+             alt-6903    [001] d....   950.061416: fred_entry_from_user: ALC:  after entry type: 7, syscall num: 95, tsc: 2086704735972
+            sudo-6916    [009] d....   952.248975: fred_entry_from_user: ALC: before entry type: 7, syscall num: 95, tsc: 2091298603968
+            sudo-6916    [009] .....   952.248977: __x64_sys_umask: ALC before umask, 2091298614262
+            sudo-6916    [009] .....   952.248978: __x64_sys_umask: ALC  after umask, 2091298616654
+            sudo-6916    [009] d....   952.248979: fred_entry_from_user: ALC:  after entry type: 7, syscall num: 95, tsc: 2091298617706
+            sudo-6916    [009] d....   952.248980: fred_entry_from_user: ALC: before entry type: 7, syscall num: 95, tsc: 2091298621870
+            sudo-6916    [009] .....   952.248981: __x64_sys_umask: ALC before umask, 2091298623418
+            sudo-6916    [009] .....   952.248981: __x64_sys_umask: ALC  after umask, 2091298624400
+            sudo-6916    [009] d....   952.248982: fred_entry_from_user: ALC:  after entry type: 7, syscall num: 95, tsc: 2091298625220
+            sudo-6916    [016] d....   952.313968: fred_entry_from_user: ALC: before entry type: 7, syscall num: 95, tsc: 2091435089906
+            sudo-6916    [016] .....   952.313970: __x64_sys_umask: ALC before umask, 2091435099930
+            sudo-6916    [016] .....   952.313971: __x64_sys_umask: ALC  after umask, 2091435102262
+            sudo-6916    [016] d....   952.313972: fred_entry_from_user: ALC:  after entry type: 7, syscall num: 95, tsc: 2091435103222

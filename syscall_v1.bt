@@ -1,0 +1,116 @@
+#!/usr/bin/env bpftrace
+
+/*
+ * Trace dup, close, getpid, getuid, umask syscall time duration
+ */
+
+BEGIN
+{
+    printf("Start tracing, press Ctrl-C to stop...\n");
+}
+
+tracepoint:syscalls:sys_enter_dup
+{
+    @start_dup[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_enter_close
+{
+    @start_close[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_enter_getpid
+{
+    @start_getpid[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_enter_getuid
+{
+    @start_getuid[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_enter_umask
+{
+    @start_umask[tid] = nsecs;
+}
+
+tracepoint:syscalls:sys_exit_dup
+/@start_dup[tid]/
+{
+    $duration_ns = nsecs - @start_dup[tid];
+    @latency_ns["dup"] = hist($duration_ns);
+    @count["dup"] = count();
+    @avg_ns["dup"] = avg($duration_ns);
+    @max_ns["dup"] = max($duration_ns);
+    delete(@start_dup[tid]);
+}
+
+tracepoint:syscalls:sys_exit_close
+/@start_close[tid]/
+{
+    $duration_ns = nsecs - @start_close[tid];
+    @latency_ns["close"] = hist($duration_ns);
+    @count["close"] = count();
+    @avg_ns["close"] = avg($duration_ns);
+    @max_ns["close"] = max($duration_ns);
+    delete(@start_close[tid]);
+}
+
+tracepoint:syscalls:sys_exit_getpid
+/@start_getpid[tid]/
+{
+    $duration_ns = nsecs - @start_getpid[tid];
+    @latency_ns["getpid"] = hist($duration_ns);
+    @count["getpid"] = count();
+    @avg_ns["getpid"] = avg($duration_ns);
+    @max_ns["getpid"] = max($duration_ns);
+    delete(@start_getpid[tid]);
+}
+
+tracepoint:syscalls:sys_exit_getuid
+/@start_getuid[tid]/
+{
+    $duration_ns = nsecs - @start_getuid[tid];
+    @latency_ns["getuid"] = hist($duration_ns);
+    @count["getuid"] = count();
+    @avg_ns["getuid"] = avg($duration_ns);
+    @max_ns["getuid"] = max($duration_ns);
+    delete(@start_getuid[tid]);
+}
+
+tracepoint:syscalls:sys_exit_umask
+/@start_umask[tid]/
+{
+    $duration_ns = nsecs - @start_umask[tid];
+    @latency_ns["umask"] = hist($duration_ns);
+    @count["umask"] = count();
+    @avg_ns["umask"] = avg($duration_ns);
+    @max_ns["umask"] = max($duration_ns);
+    delete(@start_umask[tid]);
+}
+
+END
+{
+    printf("\n=== syscall statistics ===\n");
+    printf("\ncall count:\n");
+    print(@count);
+    
+    printf("\nAverage latency(ns):\n");
+    print(@avg_ns);
+    
+    printf("\nMax latency(ns):\n");
+    print(@max_ns);
+    
+    printf("\nLatency distribution:\n");
+    print(@latency_ns);
+    
+    clear(@start_dup);
+    clear(@start_close);
+    clear(@start_getpid);
+    clear(@start_getuid);
+    clear(@start_umask);
+    clear(@count);
+    clear(@avg_ns);
+    clear(@max_ns);
+    clear(@latency_ns);
+}

@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <sys/stat.h>
+#include <stdint.h>
+#include <unistd.h>
+
+// 读取TSC计数器
+static inline uint64_t rdtsc_lfence(void)
+{
+	uint32_t eax, edx;
+	__asm__ __volatile__(
+		"lfence\n\t"
+		"rdtsc\n\t"
+		"lfence"
+		: "=a"(eax), "=d"(edx)
+		:
+		: "memory");
+	return ((uint64_t)edx << 32) | eax;
+}
+
+int main(void) {
+	uint64_t t_start, t_end;
+	mode_t old_mask;
+	int i;
+
+	for (i = 0; i < 2; i++) {
+		printf("before sleep %d seconds\n", i);
+		sleep(1);
+	}
+
+	for (i = 0; i < 1000; i++) {
+	t_start = rdtsc_lfence();
+	old_mask = umask(0022);
+	t_end = rdtsc_lfence();
+
+	printf("before TSC: %lu\n", t_start);
+	printf(" after TSC: %lu\n", t_end);
+	printf(" TSC delta: %lu cycles\n", t_end - t_start);
+	}
+
+	return 0;
+}

@@ -1,0 +1,45 @@
+[aubrey@zz14l47001s0403 fred]$ taskset -c 1 ./alt
+wait 0 seconds
+wait 1 seconds
+T1: 2487414917150
+T2: 2487414917280
+T5: 2487414917346
+T6: 2487414917476
+Total: 326
+ u->k: 130
+ k->k: 66
+ k->u: 130
+[aubrey@zz14l47001s0403 fred]$ taskset -c 1 ./alt
+wait 0 seconds
+wait 1 seconds
+T1: 2511781623998
+T2: 2511781624130
+T5: 2511781624196
+T6: 2511781624328
+Total: 330
+ u->k: 132
+ k->k: 66
+ k->u: 132
+[aubrey@zz14l47001s0403 fred]$ taskset -c 1 ./alt
+wait 0 seconds
+wait 1 seconds
+T1: 2525828975654
+T2: 2525828975786
+T5: 2525828975852
+T6: 2525828975982
+Total: 328
+ u->k: 132
+ k->k: 66
+ k->u: 130
+[aubrey@zz14l47001s0403 fred]$ taskset -c 1 ./alt
+wait 0 seconds
+wait 1 seconds
+T1: 2564527250190
+T2: 2564527250318
+T5: 2564527250384
+T6: 2564527250516
+Total: 326
+ u->k: 128
+ k->k: 66
+ k->u: 132
+

@@ -1,0 +1,89 @@
+[aubrey@zz14l47001s0403 fred]$ sudo bpftrace syscall.bt 
+Attaching 13 probes...
+Start tracing syscall time cost...
+Will exit automatically after 5 seconds
+
+
+Tracing time ended
+
+=== Syscall Statistics ===
+
+Call count:
+@count[dup]: 1830374
+@count[close]: 1886654
+@count[getpid]: 1947920
+@count[getuid]: 2018283
+@count[umask]: 2072112
+
+Average latency (nanoseconds):
+@avg_ns[umask]: 205
+@avg_ns[getpid]: 214
+@avg_ns[getuid]: 214
+@avg_ns[dup]: 233
+@avg_ns[close]: 271
+
+
+Max latency (nanoseconds):
+@max_ns[getuid]: 4981
+@max_ns[umask]: 6198
+@max_ns[getpid]: 6259
+@max_ns[dup]: 12805
+@max_ns[close]: 131230320
+
+Latency distribution (nanoseconds):
+@latency_ns[dup]: 
+[128, 256)       1683887 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)        145871 |@@@@                                                |
+[512, 1K)            105 |                                                    |
+[1K, 2K)             425 |                                                    |
+[2K, 4K)              76 |                                                    |
+[4K, 8K)               9 |                                                    |
+[8K, 16K)              1 |                                                    |
+
+@latency_ns[close]: 
+[64, 128)           3539 |                                                    |
+[128, 256)       1882518 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)           316 |                                                    |
+[512, 1K)             22 |                                                    |
+[1K, 2K)             198 |                                                    |
+[2K, 4K)              46 |                                                    |
+[4K, 8K)               8 |                                                    |
+[8K, 16K)              2 |                                                    |
+[16K, 32K)             1 |                                                    |
+[32K, 64K)             2 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              0 |                                                    |
+[16M, 32M)             0 |                                                    |
+[32M, 64M)             0 |                                                    |
+[64M, 128M)            2 |                                                    |
+
+@latency_ns[getpid]: 
+[128, 256)       1947176 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)           279 |                                                    |
+[512, 1K)             53 |                                                    |
+[1K, 2K)             332 |                                                    |
+[2K, 4K)              69 |                                                    |
+[4K, 8K)              11 |                                                    |
+
+@latency_ns[getuid]: 
+[128, 256)       2017348 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)           436 |                                                    |
+[512, 1K)             51 |                                                    |
+[1K, 2K)             337 |                                                    |
+[2K, 4K)             101 |                                                    |
+[4K, 8K)              10 |                                                    |
+
+@latency_ns[umask]: 
+[128, 256)       2071234 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[256, 512)           328 |                                                    |
+[512, 1K)             77 |                                                    |
+[1K, 2K)             355 |                                                    |
+[2K, 4K)             112 |                                                    |
+[4K, 8K)               6 |                                                    |
+

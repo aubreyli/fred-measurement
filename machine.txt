@@ -1,0 +1,4 @@
+Update the SUT info:  
+OS IP: 10.112.120.9 root/intel@123. 
+BMC: https://10.112.121.9 debuguser/0penBmc1
+Unixbench path: /home/byte-unixbench/UnixBench
